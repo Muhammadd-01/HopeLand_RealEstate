@@ -59,7 +59,7 @@ export function useLeadSubmit<T extends FieldValues>(endpoint: string, dict: Dic
 
 export function Honeypot({ inputRef }: { inputRef: React.RefObject<HTMLInputElement | null> }) {
   return (
-    <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+    <div aria-hidden className="pointer-events-none absolute start-0 top-0 size-px overflow-hidden opacity-0 [clip-path:inset(50%)]">
       <label>
         Website
         <input ref={inputRef} type="text" name="website" tabIndex={-1} autoComplete="off" />

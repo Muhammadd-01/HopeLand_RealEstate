@@ -34,14 +34,14 @@ export function LocalizedField({
         <div>
           <Label htmlFor={`${id}-en`} className="sr-only">{label} (English)</Label>
           <div className="relative">
-            <span className="pointer-events-none absolute right-2 top-2 z-10 rounded bg-sand-2 px-1.5 text-[0.65rem] font-bold text-muted">EN</span>
+            <span className="pointer-events-none absolute right-2 top-2 z-10 rounded bg-sand-2 px-1.5 text-[0.7rem] font-bold text-muted">EN</span>
             <Cmp id={`${id}-en`} value={value.en} rows={multiline ? rows : undefined} aria-invalid={Boolean(error)} onChange={(e) => onChange({ ...value, en: e.target.value })} className="pr-10" />
           </div>
         </div>
         <div>
           <Label htmlFor={`${id}-ar`} className="sr-only">{label} (Arabic)</Label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-sand-2 px-1.5 text-[0.65rem] font-bold text-muted">AR</span>
+            <span className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-sand-2 px-1.5 text-[0.7rem] font-bold text-muted">AR</span>
             <Cmp id={`${id}-ar`} dir="rtl" lang="ar" value={value.ar} rows={multiline ? rows : undefined} onChange={(e) => onChange({ ...value, ar: e.target.value })} className="pl-10 font-arabic" style={{ fontFamily: "var(--font-arabic)" }} />
           </div>
         </div>

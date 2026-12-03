@@ -5,7 +5,7 @@ import { tr } from "@/lib/i18n/config";
 import { getSettings, pageContext } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 import { formatTime } from "@/lib/utils/format";
-import { mapsDirectionsUrl, mapsEmbedUrl, telUrl, whatsappUrl } from "@/lib/utils/links";
+import { formatWhatsappNumber, mapsDirectionsUrl, mapsEmbedUrl, telUrl, whatsappUrl } from "@/lib/utils/links";
 import { PageHeader } from "@/components/ui/page-header";
 import { ContactForm } from "@/components/forms/contact-form";
 import { buttonClass } from "@/components/ui/button";
@@ -47,7 +47,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
               {settings.whatsapp && (
                 <li className={row}>
                   <span className={iconWrap}><WhatsAppIcon className="size-4" /></span>
-                  <div><p className="text-xs text-muted">{dict.contact.whatsapp}</p><a href={whatsappUrl(settings.whatsapp, dict.whatsapp.general)} target="_blank" rel="noopener noreferrer" className="ltr-nums font-semibold text-ink hover:text-gold-dark">+{settings.whatsapp}</a></div>
+                  <div><p className="text-xs text-muted">{dict.contact.whatsapp}</p><a href={whatsappUrl(settings.whatsapp, dict.whatsapp.general)} target="_blank" rel="noopener noreferrer" className="ltr-nums font-semibold text-ink hover:text-gold-dark">{formatWhatsappNumber(settings.whatsapp)}</a></div>
                 </li>
               )}
               {settings.email && (

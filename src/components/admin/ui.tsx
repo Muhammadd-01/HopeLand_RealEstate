@@ -17,17 +17,17 @@ export function AdminHeader({ title, description, actions }: { title: string; de
 
 export function Card({ title, description, children, className, actions }: { title?: string; description?: string; children: React.ReactNode; className?: string; actions?: React.ReactNode }) {
   return (
-    <section className={cn("rounded-lg border border-line bg-white", className)}>
+    <section className={cn("min-w-0 rounded-lg border border-line bg-white", className)}>
       {(title || actions) && (
-        <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
-          <div>
+        <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5">
+          <div className="min-w-0">
             {title && <h2 className="font-sans text-[0.95rem] font-bold text-ink">{title}</h2>}
             {description && <p className="text-xs text-muted">{description}</p>}
           </div>
           {actions}
         </header>
       )}
-      <div className="p-5">{children}</div>
+      <div className="p-4 sm:p-5">{children}</div>
     </section>
   );
 }

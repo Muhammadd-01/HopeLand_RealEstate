@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { env, isSupabaseConfigured } from "@/lib/env";
 import { getSessionClient } from "@/lib/supabase/server";
-import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { clientIp, rateLimit, resetRateLimit } from "@/lib/rate-limit";
 import {
   createToken,
   DEMO_SESSION_COOKIE,
@@ -64,6 +64,7 @@ export async function signIn(email: string, password: string): Promise<SignInRes
       await supabase.auth.signOut();
       return { ok: false, error: "This account does not have administrator access." };
     }
+    resetRateLimit(`login:${ip}`);
     return { ok: true };
   }
 
@@ -83,6 +84,7 @@ export async function signIn(email: string, password: string): Promise<SignInRes
     path: "/",
     maxAge: SESSION_TTL_SECONDS,
   });
+  resetRateLimit(`login:${ip}`);
   return { ok: true };
 }
 

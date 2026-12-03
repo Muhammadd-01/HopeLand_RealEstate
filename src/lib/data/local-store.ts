@@ -21,10 +21,23 @@ export const DATA_DIR =
 const DB_FILE = path.join(DATA_DIR, "db.json");
 
 let cache: DatabaseShape | null = null;
+/** mtime of db.json when `cache` was read/written. Next.js may load this module
+ *  more than once (route handlers and pages are bundled separately), so each
+ *  copy re-reads the file whenever another copy has written to it. */
+let cacheMtime = 0;
 let queue: Promise<unknown> = Promise.resolve();
 
+async function fileMtime() {
+  try {
+    return (await fs.stat(DB_FILE)).mtimeMs;
+  } catch {
+    return 0;
+  }
+}
+
 async function load(): Promise<DatabaseShape> {
-  if (cache) return cache;
+  const mtime = await fileMtime();
+  if (cache && (mtime === 0 || mtime <= cacheMtime)) return cache;
   try {
     const raw = await fs.readFile(DB_FILE, "utf8");
     const seed = createSeedDatabase();
@@ -35,6 +48,7 @@ async function load(): Promise<DatabaseShape> {
       ...parsed,
       settings: { ...seed.settings, ...(parsed.settings ?? {}) },
     } as DatabaseShape;
+    cacheMtime = mtime;
   } catch {
     cache = createSeedDatabase();
     // On read-only hosts (e.g. Vercel) the seed can't be written to disk.
@@ -49,6 +63,7 @@ async function persist(db: DatabaseShape) {
   const tmp = `${DB_FILE}.${process.pid}.${Date.now()}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(db, null, 2), "utf8");
   await fs.rename(tmp, DB_FILE);
+  cacheMtime = await fileMtime();
 }
 
 function mutate<T>(fn: (db: DatabaseShape) => T | Promise<T>): Promise<T> {

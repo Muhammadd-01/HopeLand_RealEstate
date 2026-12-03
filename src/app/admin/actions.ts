@@ -66,13 +66,15 @@ async function mutation<S, R>(schema: ZodType<S> | null, input: unknown, run: (d
 }
 
 /* ------------------------------- auth ------------------------------- */
-export async function loginAction(_: unknown, formData: FormData): Promise<{ error?: string }> {
+export async function loginAction(_: unknown, formData: FormData): Promise<{ error?: string; email?: string }> {
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
   const next = String(formData.get("next") ?? "/admin");
-  if (!email || !password) return { error: "Enter your email and password." };
+  // Echo the email back: React resets the form after an action, and we don't
+  // want users retyping it after a wrong password. (The password is never echoed.)
+  if (!email || !password) return { error: "Enter your email and password.", email };
   const result = await signIn(email, password);
-  if (!result.ok) return { error: result.error };
+  if (!result.ok) return { error: result.error, email };
   redirect(next.startsWith("/admin") && !next.startsWith("//") ? next : "/admin");
 }
 

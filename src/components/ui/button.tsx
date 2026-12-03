@@ -23,7 +23,10 @@ const sizes: Record<Size, string> = {
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
-  return cn(base, variants[variant], sizes[size], className);
+  // `cn` doesn't merge conflicting utilities, so a responsive "hidden …:inline-flex"
+  // override must replace the base display instead of competing with it.
+  const b = className && /(^|\s)hidden(\s|$)/.test(className) ? base.replace("inline-flex ", "") : base;
+  return cn(b, variants[variant], sizes[size], className);
 }
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {

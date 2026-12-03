@@ -65,8 +65,36 @@ export function PropertyTable({ properties, categories, locations }: { propertie
       {rows.length === 0 ? (
         <p className="px-4 py-12 text-center text-sm text-muted">No properties match these filters.</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[56rem]">
+        <>
+        {/* Phones: stacked cards so every control is reachable without sideways scrolling. */}
+        <ul className="divide-y divide-line md:hidden">
+          {rows.map((p) => (
+            <li key={p.id} className="p-3" data-testid="property-card-admin">
+              <div className="flex gap-3">
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-md bg-sand">
+                  {p.images[0] && <AdminImage src={p.images[0].url} sizes="64px" />}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <Link href={`/admin/properties/${p.id}`} className="line-clamp-2 text-sm font-semibold text-ink">{p.title.en}</Link>
+                  <p className="truncate text-xs text-muted">{p.reference} · {locName(p.locationId)}{p.isDemo && " · DEMO"}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-ink">{formatPrice(p.price, "en")}{p.listingType === "rent" && <span className="text-xs font-normal text-muted"> /{p.pricePeriod === "year" ? "yr" : "mo"}</span>}</p>
+                </div>
+              </div>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-4 text-xs font-semibold text-ink-2">
+                  <span className="flex items-center gap-1.5"><FlagSwitch label={`Publish ${p.title.en}`} checked={p.published} disabled={pending} onChange={(v) => run(() => togglePropertyFlagAction(p.id, "published", v), v ? "Property published." : "Property moved to drafts.")} />Live</span>
+                  <span className="flex items-center gap-1.5"><FlagSwitch label={`Feature ${p.title.en}`} checked={p.featured} disabled={pending} onChange={(v) => run(() => togglePropertyFlagAction(p.id, "featured", v), v ? "Added to featured." : "Removed from featured.")} />Featured</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Link href={`/admin/properties/${p.id}`} className="grid size-8 place-items-center rounded-md text-muted hover:bg-sand hover:text-ink" aria-label={`Edit ${p.title.en}`}><Pencil className="size-4" /></Link>
+                  <DeleteButton compact pending={pending} label={`Delete ${p.title.en}`} confirmText={`Delete “${p.title.en}”? This cannot be undone.`} onConfirm={() => run(() => deletePropertyAction(p.id), "Property deleted.")} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="relative hidden overflow-x-auto md:block">
+          <table className="w-full min-w-[48rem]">
             <thead className="border-b border-line bg-sand/60">
               <tr>
                 <th className={th}>Property</th>
@@ -89,7 +117,7 @@ export function PropertyTable({ properties, categories, locations }: { propertie
                         <Link href={`/admin/properties/${p.id}`} className="line-clamp-1 font-semibold hover:text-gold-dark">{p.title.en}</Link>
                         <p className="text-xs text-muted">
                           {p.reference} · {catName(p.categoryId)} · {locName(p.locationId)}
-                          {p.isDemo && <span className="ml-1.5 rounded bg-[#fff4dc] px-1 text-[0.65rem] font-bold text-[#7a5a14]">DEMO</span>}
+                          {p.isDemo && <span className="ml-1.5 rounded bg-[#fff4dc] px-1 text-[0.7rem] font-bold text-[#7a5a14]">DEMO</span>}
                         </p>
                       </div>
                     </div>
@@ -120,6 +148,7 @@ export function PropertyTable({ properties, categories, locations }: { propertie
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

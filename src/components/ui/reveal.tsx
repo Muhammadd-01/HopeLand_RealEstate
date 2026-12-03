@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
-/** Fade-and-rise on first scroll into view. No-ops for reduced-motion users. */
+/** Fade-and-rise on first scroll into view. Reduced-motion users get a fade only (see MotionConfig in SiteProvider). */
 export function Reveal({
   children,
   delay = 0,
@@ -14,9 +14,7 @@ export function Reveal({
   className?: string;
   as?: "div" | "li" | "section";
 }) {
-  const reduce = useReducedMotion();
   const Comp = motion[as];
-  if (reduce) return <Comp className={className}>{children}</Comp>;
   return (
     <Comp
       className={className}

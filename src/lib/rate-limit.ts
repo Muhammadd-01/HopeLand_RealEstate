@@ -23,6 +23,11 @@ export function rateLimit(key: string, limit: number, windowMs: number) {
   return { ok: true, retryAfter: 0 };
 }
 
+/** Clear a key, e.g. after a successful login so only failures count. */
+export function resetRateLimit(key: string) {
+  buckets.delete(key);
+}
+
 export function clientIp(headers: Headers) {
   return (
     headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||

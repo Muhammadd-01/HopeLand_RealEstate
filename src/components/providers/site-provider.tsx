@@ -1,5 +1,7 @@
 "use client";
 
+import { MotionConfig } from "motion/react";
+
 import { createContext, useContext } from "react";
 import type { Category, Locale, Location } from "@/lib/data/types";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
@@ -30,7 +32,13 @@ export function SiteProvider({
   value: SiteContextValue;
   children: React.ReactNode;
 }) {
-  return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;
+  // reducedMotion="user": transforms are skipped for users who prefer reduced motion,
+  // decided by the motion library at animation time — so SSR and hydration match.
+  return (
+    <SiteContext.Provider value={value}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </SiteContext.Provider>
+  );
 }
 
 export function useSite() {

@@ -12,8 +12,9 @@ import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils/cn";
 
 type Counts = { newEnquiries: number; newMessages: number; pendingViewings: number };
+type NavItem = { href: string; label: string; icon: React.ComponentType<{ className?: string }>; exact?: boolean; badge?: number };
 
-const groups = (c: Counts) => [
+const groups = (c: Counts): { label: string; items: NavItem[] }[] => [
   { label: "", items: [{ href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true }] },
   {
     label: "Listings",
@@ -57,7 +58,7 @@ export function AdminSidebar({ admin, counts, mode }: { admin: { email: string; 
     <nav aria-label="Admin" className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
       {groups(counts).map((g) => (
         <div key={g.label || "main"}>
-          {g.label && <p className="mb-1.5 px-3 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white/40">{g.label}</p>}
+          {g.label && <p className="mb-1.5 px-3 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white/40">{g.label}</p>}
           <ul className="space-y-0.5">
             {g.items.map((item) => {
               const on = active(item.href, item.exact);
@@ -73,8 +74,8 @@ export function AdminSidebar({ admin, counts, mode }: { admin: { email: string; 
                   >
                     <item.icon className={cn("size-4", on && "text-gold")} />
                     <span className="flex-1">{item.label}</span>
-                    {"badge" in item && item.badge ? (
-                      <span className="rounded-full bg-gold px-1.5 text-[0.65rem] font-bold leading-5 text-ink">{item.badge}</span>
+                    {item.badge ? (
+                      <span className="rounded-full bg-gold px-1.5 text-[0.7rem] font-bold leading-5 text-ink">{item.badge}</span>
                     ) : null}
                   </Link>
                 </li>
@@ -90,7 +91,7 @@ export function AdminSidebar({ admin, counts, mode }: { admin: { email: string; 
     <div className="border-t border-white/10 p-4">
       <p className="truncate text-sm font-semibold text-white">{admin.name}</p>
       <p className="truncate text-xs text-white/50">{admin.email}</p>
-      <p className="mt-2 inline-flex rounded bg-white/10 px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-gold">{mode} mode</p>
+      <p className="mt-2 inline-flex rounded bg-white/10 px-1.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-gold">{mode} mode</p>
       <div className="mt-3 flex gap-2">
         <a href="/en" target="_blank" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-white/15 py-2 text-xs font-semibold text-white/80 hover:bg-white/5">
           <ExternalLink className="size-3.5" /> View site

@@ -3,7 +3,8 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, ImagePlus, Loader2, Save, X } from "lucide-react";
-import type { Amenity, Category, Location, MediaItem, Property } from "@/lib/data/types";
+import type { Amenity, Category, Location, MediaItem } from "@/lib/data/types";
+import type { PropertyDraft } from "./property-defaults";
 import { savePropertyAction } from "@/app/admin/actions";
 import { slugify } from "@/lib/utils/format";
 import { Field, Input, Select } from "@/components/ui/field";
@@ -14,38 +15,6 @@ import { LocalizedField, LocalizedListField, cleanList } from "./localized-field
 import { AdminImage, ImagePickerDialog } from "./image-picker";
 import { Card, Toggle } from "./ui";
 import { useToast } from "./toast";
-
-export type PropertyDraft = Omit<Property, "id" | "createdAt" | "updatedAt"> & { id?: string };
-
-const empty = { en: "", ar: "" };
-export const emptyProperty = (reference: string): PropertyDraft => ({
-  slug: "",
-  reference,
-  title: { ...empty },
-  summary: { ...empty },
-  description: { ...empty },
-  listingType: "rent",
-  categoryId: "",
-  locationId: "",
-  address: { ...empty },
-  price: 0,
-  pricePeriod: "month",
-  bedrooms: 0,
-  bathrooms: 0,
-  area: 0,
-  parking: 0,
-  furnished: false,
-  availability: "available",
-  featured: false,
-  published: false,
-  isDemo: false,
-  features: { en: [], ar: [] },
-  amenityIds: [],
-  images: [],
-  latitude: null,
-  longitude: null,
-  locationVerified: false,
-});
 
 export function PropertyForm({
   initial,
@@ -189,7 +158,7 @@ export function PropertyForm({
                 <li key={img.id} className="grid grid-cols-[6rem_1fr_auto] items-start gap-3 rounded-md border border-line p-2" data-testid="property-image">
                   <div className="relative aspect-[4/3] overflow-hidden rounded bg-sand">
                     <AdminImage src={img.url} sizes="96px" />
-                    {i === 0 && <span className="absolute left-1 top-1 rounded bg-gold px-1 text-[0.6rem] font-bold text-ink">COVER</span>}
+                    {i === 0 && <span className="absolute left-1 top-1 rounded bg-gold px-1 text-[0.7rem] font-bold text-ink">COVER</span>}
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2">
                     <Input aria-label={`Photo ${i + 1} description (English)`} placeholder="Alt text (English)" value={img.alt.en} className="!h-9 text-sm" onChange={(e) => set("images", p.images.map((x) => (x.id === img.id ? { ...x, alt: { ...x.alt, en: e.target.value } } : x)))} />
